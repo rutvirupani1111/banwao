@@ -2,9 +2,9 @@
 import {
   h, mount, icon, t, api, errorText, busy, money, fmtDate, fmtTime, relDay, daysFrom, phoneShow, copyText, toast,
   dialog, confirmBox, viewImage, setFieldError, clearErrors, letters, $,
-} from './core.js?v=2';
-import { photoPicker } from './photos.js?v=2';
-import { app, isDemo, shop, shopUrl, go, refreshCounts, pageHead, backLink, waButton, callButton, errorBlock, loading, flag, setFlag } from './app-core.js?v=2';
+} from './core.js?v=3';
+import { photoPicker } from './photos.js?v=3';
+import { app, isDemo, shop, shopUrl, go, refreshCounts, pageHead, backLink, waButton, callButton, errorBlock, loading, flag, setFlag } from './app-core.js?v=3';
 
 const STAGES = () => [
   ['open', t('All open')], ['new', t('New')], ['advance', t('Waiting for advance')], ['preview', t('Design')], ['approved', t('Approved')],

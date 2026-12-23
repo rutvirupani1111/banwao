@@ -2,7 +2,7 @@
 import {
   startPage, langPicker, h, mount, icon, t, api, errorText, busy, setFieldError, clearErrors, money, fmtDate, fmtTime,
   copyText, waLink, toast, viewImage, confirmBox, $,
-} from './core.js?v=2';
+} from './core.js?v=3';
 
 await startPage();
 const token = location.pathname.split('/').filter(Boolean)[1] || '';

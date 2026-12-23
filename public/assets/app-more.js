@@ -2,9 +2,9 @@
 import {
   h, mount, icon, t, api, errorText, busy, money, fmtDate, fmtTime, toast, dialog, confirmBox, setFieldError, clearErrors,
   copyText, langPicker, setLang, getLang, $, waLink, daysFrom,
-} from './core.js?v=2';
-import { photoPicker } from './photos.js?v=2';
-import { app, isDemo, shop, shopUrl, go, refreshCounts, pageHead, backLink, errorBlock, loading, setFlag } from './app-core.js?v=2';
+} from './core.js?v=3';
+import { photoPicker } from './photos.js?v=3';
+import { app, isDemo, shop, shopUrl, go, refreshCounts, pageHead, backLink, errorBlock, loading, setFlag } from './app-core.js?v=3';
 
 const DOW = () => [t('Sun'), t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat')];
 const addDays = (d, n) => { const x = new Date(`${d}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };

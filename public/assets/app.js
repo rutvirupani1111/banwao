@@ -1,8 +1,8 @@
 // The maker's app: loads the signed-in shop, draws the menu, and routes between screens.
-import { startPage, h, mount, icon, t, api, langPicker, setLang, $, errorText, fmtTime } from './core.js?v=2';
-import { app, isDemo, shopUrl, refreshCounts } from './app-core.js?v=2';
-import { ordersView, newOrderView } from './app-orders.js?v=2';
-import { calendarView, productsView, productEdit, settingsView, shareView, signOut } from './app-more.js?v=2';
+import { startPage, h, mount, icon, t, api, langPicker, setLang, $, errorText, fmtTime } from './core.js?v=3';
+import { app, isDemo, shopUrl, refreshCounts } from './app-core.js?v=3';
+import { ordersView, newOrderView } from './app-orders.js?v=3';
+import { calendarView, productsView, productEdit, settingsView, shareView, signOut } from './app-more.js?v=3';
 
 await startPage();
 

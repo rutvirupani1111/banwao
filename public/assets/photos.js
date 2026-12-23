@@ -1,5 +1,5 @@
 // Photo picker: shrinks each photo on the phone, uploads it, shows progress, retry and remove.
-import { h, mount, icon, t, shrinkImage, errorText, viewImage, toast } from './core.js?v=2';
+import { h, mount, icon, t, shrinkImage, errorText, viewImage, toast } from './core.js?v=3';
 
 // upload(payload) must return { id, url }. initial: [{ id, url }]. onChange gets the list of uploaded ids.
 export function photoPicker({ max = 1, upload, initial = [], onChange, label, id }) {

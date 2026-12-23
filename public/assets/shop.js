@@ -3,8 +3,8 @@
 import {
   startPage, langPicker, h, mount, icon, t, api, errorText, busy, setFieldError, clearErrors, money, fmtDate,
   letters, newKey, copyText, waLink, toast, $,
-} from './core.js?v=2';
-import { photoPicker } from './photos.js?v=2';
+} from './core.js?v=3';
+import { photoPicker } from './photos.js?v=3';
 
 await startPage();
 const slug = location.pathname.split('/').filter(Boolean)[0] || '';

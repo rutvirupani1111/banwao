@@ -166,6 +166,7 @@ legend { padding: 0; margin-bottom: 8px; }
 .rows .total { font-size: var(--t-lg); }
 .note { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--paper-2); font-size: var(--t-sm); }
 .note .i { margin-top: 2px; }
+.note a { display: inline-block; padding: 12px 2px; margin: -12px 0; }
 .note-warn { background: var(--gold-soft); color: #4d3504; }
 .note-info { background: var(--sky-soft); color: #173a5c; }
 .note-ok { background: var(--leaf-soft); color: #1d4428; }

@@ -1,5 +1,5 @@
 // Makes a private copy of the sample shop for this visitor, then opens the maker's board.
-import { startPage, langPicker, api, errorText, h, mount, t, $ } from './core.js?v=2';
+import { startPage, langPicker, api, errorText, h, mount, t, $ } from './core.js?v=3';
 
 await startPage();
 $('#lang-slot').append(langPicker());

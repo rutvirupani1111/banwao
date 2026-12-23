@@ -1,5 +1,5 @@
 // Sign up, sign in and password reset. After sign-up or reset the recovery code is shown once.
-import { startPage, langPicker, h, mount, icon, t, api, errorText, busy, setFieldError, clearErrors, copyText, getLang, $ } from './core.js?v=2';
+import { startPage, langPicker, h, mount, icon, t, api, errorText, busy, setFieldError, clearErrors, copyText, getLang, $ } from './core.js?v=3';
 
 await startPage();
 $('#lang-slot').append(langPicker(() => render()));

@@ -8,6 +8,7 @@
 .site-foot { margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--t-sm); }
 .site-foot .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; }
 .site-foot nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.site-foot a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ---------- Home ---------- */
 .hero { display: grid; gap: 36px; align-items: center; padding-top: 26px; padding-bottom: 40px; }

@@ -1,5 +1,5 @@
 // State and small helpers shared by the maker's screens.
-import { h, icon, t, api, toast, waLink, mount, errorText } from './core.js?v=2';
+import { h, icon, t, api, toast, waLink, mount, errorText } from './core.js?v=3';
 
 export const app = {
   me: null,
