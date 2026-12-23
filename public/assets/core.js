@@ -95,7 +95,7 @@ const CODES = LANGS.map((x) => x[0]);
 const DICTS = {};
 async function loadLang(l) {
   if (l === 'en' || DICTS[l]) return true;
-  try { DICTS[l] = (await import(`./i18n-${l}.js?v=1`)).default; return true; } catch { return false; }
+  try { DICTS[l] = (await import(`./i18n-${l}.js?v=2`)).default; return true; } catch { return false; }
 }
 const saved = (() => { try { return localStorage.getItem('bw_lang'); } catch { return null; } })();
 const nav = (navigator.language || 'en').slice(0, 2);

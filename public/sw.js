@@ -1,9 +1,9 @@
 // Keeps the app shell available on slow or broken connections. API calls always go to the network.
-const VERSION = 'bw-1';
+const VERSION = 'bw-2';
 const OFFLINE = '/offline.html';
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll([OFFLINE, '/assets/base.css?v=1', '/assets/site.css?v=1'])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll([OFFLINE, '/assets/base.css?v=2', '/assets/site.css?v=2'])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

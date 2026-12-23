@@ -2,9 +2,9 @@
 import {
   h, mount, icon, t, api, errorText, busy, money, fmtDate, fmtTime, toast, dialog, confirmBox, setFieldError, clearErrors,
   copyText, langPicker, setLang, getLang, $, waLink, daysFrom,
-} from './core.js?v=1';
-import { photoPicker } from './photos.js?v=1';
-import { app, isDemo, shop, shopUrl, go, refreshCounts, pageHead, backLink, errorBlock, loading, setFlag } from './app-core.js?v=1';
+} from './core.js?v=2';
+import { photoPicker } from './photos.js?v=2';
+import { app, isDemo, shop, shopUrl, go, refreshCounts, pageHead, backLink, errorBlock, loading, setFlag } from './app-core.js?v=2';
 
 const DOW = () => [t('Sun'), t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat')];
 const addDays = (d, n) => { const x = new Date(`${d}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
@@ -318,7 +318,8 @@ export async function settingsView() {
   // Shop page
   const sName = input('name', S.name, { maxlength: 60, dir: 'auto' });
   const sSlug = input('slug', S.slug, { maxlength: 40, autocapitalize: 'off', spellcheck: 'false', disabled: S.isDemo });
-  sSlug.addEventListener('input', () => { sSlug.value = sSlug.value.toLowerCase().replace(/[^a-z0-9-]/g, ''); });
+  const slugPreview = h('b', { class: 'wrap-any' }, S.slug);
+  sSlug.addEventListener('input', () => { sSlug.value = sSlug.value.toLowerCase().replace(/[^a-z0-9-]/g, ''); slugPreview.textContent = sSlug.value || '...'; });
   const sAbout = h('textarea', { class: 'textarea', id: 's-about', 'data-key': 'about', maxlength: 300, dir: 'auto' }); sAbout.value = S.about;
   const sCity = input('city', S.city, { maxlength: 60 });
   const sWa = input('whatsapp', S.whatsapp ? `+${S.whatsapp}` : '', { type: 'tel', maxlength: 20, disabled: S.isDemo });
@@ -326,7 +327,8 @@ export async function settingsView() {
   const sCustom = h('input', { type: 'checkbox', id: 's-custom', checked: S.customRequests });
   const shopForm = section('page', t('Shop page'), null, [
     field('name', t('Shop name'), sName),
-    field('slug', t('Shop link'), h('div', { class: 'prefix' }, h('span', null, `${host}/`), sSlug), S.isDemo ? t('The link cannot be changed in the demo.') : t('If you change it, the old link stops working. Update it in your Instagram bio too.')),
+    h('div', { class: 'field' }, h('label', { for: 's-slug' }, t('Shop link')), sSlug, h('p', { class: 'hint wrap-any', 'aria-hidden': 'true' }, `${host}/`, slugPreview),
+      h('p', { class: 'hint' }, S.isDemo ? t('The link cannot be changed in the demo.') : t('If you change it, the old link stops working. Update it in your Instagram bio too.'))),
     h('div', { class: 'field' }, h('label', { for: 's-about' }, t('About your shop'), h('span', { class: 'opt' }, ` (${t('optional')})`)), sAbout),
     field('city', t('City or area'), sCity),
     field('whatsapp', t('WhatsApp number for customers'), sWa, S.isDemo ? t('Turned off in the demo.') : t('Shown on your page so customers can message you.')),

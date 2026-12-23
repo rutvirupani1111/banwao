@@ -1,5 +1,5 @@
 // Sign up, sign in and password reset. After sign-up or reset the recovery code is shown once.
-import { startPage, langPicker, h, mount, icon, t, api, errorText, busy, setFieldError, clearErrors, copyText, getLang, $ } from './core.js?v=1';
+import { startPage, langPicker, h, mount, icon, t, api, errorText, busy, setFieldError, clearErrors, copyText, getLang, $ } from './core.js?v=2';
 
 await startPage();
 $('#lang-slot').append(langPicker(() => render()));
@@ -44,8 +44,11 @@ function signupView() {
   const slug = h('input', { class: 'input', id: 'slug', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', required: true, maxlength: 40, inputmode: 'url', 'aria-describedby': 'slug-hint' });
   const slugState = h('p', { class: 'hint', id: 'slug-state', 'aria-live': 'polite' });
   let edited = false;
-  shop.addEventListener('input', () => { if (!edited) slug.value = slugify(shop.value); });
-  slug.addEventListener('input', () => { edited = true; slug.value = slug.value.toLowerCase().replace(/[^a-z0-9-]/g, ''); });
+  const preview = h('b', { class: 'wrap-any' });
+  const showLink = () => { preview.textContent = slug.value || '...'; };
+  shop.addEventListener('input', () => { if (!edited) slug.value = slugify(shop.value); showLink(); });
+  slug.addEventListener('input', () => { edited = true; slug.value = slug.value.toLowerCase().replace(/[^a-z0-9-]/g, ''); showLink(); });
+  showLink();
   let checkTimer;
   const check = () => {
     clearTimeout(checkTimer);
@@ -66,7 +69,8 @@ function signupView() {
   const btn = h('button', { class: 'btn btn-primary btn-block', type: 'submit' }, t('Create my shop'));
   const form = h('form', { novalidate: true },
     field('shop', t('Shop name'), shop),
-    h('div', { class: 'field' }, h('label', { for: 'slug' }, t('Your shop link')), h('div', { class: 'prefix' }, h('span', null, `${HOST}/`), slug),
+    h('div', { class: 'field' }, h('label', { for: 'slug' }, t('Your shop link')), slug,
+      h('p', { class: 'hint wrap-any', 'aria-hidden': 'true' }, `${HOST}/`, preview),
       h('p', { class: 'hint', id: 'slug-hint' }, t('Small letters, numbers and hyphens. You can change it later.')), slugState),
     field('email', t('Email'), email, t('You sign in with this. We do not send emails.')),
     field('password', t('Password'), pw, t('At least 8 characters.')),

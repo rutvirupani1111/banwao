@@ -1,4 +1,4 @@
-import { startPage, langPicker, api, t, $ } from './core.js?v=1';
+import { startPage, langPicker, api, t, $ } from './core.js?v=2';
 
 await startPage();
 $('#lang-slot').append(langPicker());

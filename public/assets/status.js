@@ -2,7 +2,7 @@
 import {
   startPage, langPicker, h, mount, icon, t, api, errorText, busy, setFieldError, clearErrors, money, fmtDate, fmtTime,
   copyText, waLink, toast, viewImage, confirmBox, $,
-} from './core.js?v=1';
+} from './core.js?v=2';
 
 await startPage();
 const token = location.pathname.split('/').filter(Boolean)[1] || '';
@@ -148,9 +148,10 @@ function previewCard(o) {
   const latest = o.previews[o.previews.length - 1];
   const older = o.previews.slice(0, -1);
   const left = Math.max(0, o.revisionsMax - o.revisionsUsed);
-  const imgs = (p) => h('div', { class: `preview-imgs ${p.images.length === 1 ? 'preview-one' : ''}` },
+  // Width and height give the browser the shape before the picture arrives, so nothing jumps or collapses.
+  const imgs = (p, eager) => h('div', { class: `preview-imgs ${p.images.length === 1 ? 'preview-one' : ''}` },
     p.images.map((src, i) => h('button', { type: 'button', 'aria-label': t('Open design {v}, picture {n}', { v: p.version, n: i + 1 }), onclick: () => viewImage(src, t('Design {v}', { v: p.version })) },
-      h('img', { src, alt: t('Design {v}', { v: p.version }), loading: 'lazy' }))));
+      h('img', { src, alt: t('Design {v}', { v: p.version }), width: 800, height: 600, decoding: 'async', loading: eager ? null : 'lazy' }))));
   let actions = null;
   if (o.status === 'preview_sent' && !latest.response) {
     const note = h('textarea', { class: 'textarea', id: 'change', maxlength: 1000, dir: 'auto' });
@@ -203,7 +204,7 @@ function previewCard(o) {
       h('p', { class: 'small', style: 'margin-top:10px' }, h('b', null, `${t('You asked')}: `), h('span', { class: 'wrap-any' }, p.responseNote))) : null);
   return h('section', { class: 'card', id: 'design' },
     h('div', { class: 'section-title' }, h('h2', null, t('Design {v}', { v: latest.version })), h('span', { class: 'small muted' }, fmtTime(latest.createdAt))),
-    imgs(latest),
+    imgs(latest, true),
     latest.note ? h('p', { class: 'wrap-any', style: 'margin-bottom:12px' }, h('b', null, `${t('From the shop')}: `), latest.note) : null,
     resp(latest),
     actions,
