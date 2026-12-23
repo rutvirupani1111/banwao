@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#f1ebe1"/><rect y="490" width="800" height="110" fill="#d7c2a8"/>
+<rect x="216" y="70" width="380" height="440" rx="18" fill="#3b2a1e" opacity=".15" transform="translate(10 12)"/>
+<rect x="216" y="70" width="380" height="440" rx="18" fill="#fffdf8" stroke="#e2d6c6" stroke-width="6"/>
+<rect x="256" y="112" width="300" height="260" rx="10" fill="#f6c87e"/>
+<circle cx="470" cy="186" r="38" fill="#fff1c9"/>
+<path d="M256 330 Q330 260 400 316 T556 300 V372 H256Z" fill="#7aa67f"/>
+<circle cx="360" cy="262" r="22" fill="#5b3b2c"/><path d="M330 372 q30 -84 60 0z" fill="#5b3b2c"/>
+<circle cx="424" cy="256" r="22" fill="#5b3b2c"/><path d="M394 372 q30 -90 60 0z" fill="#8c4a3c"/>
+<g transform="translate(262 118)" fill="#f3b7c3"><ellipse cx="0" cy="-18" rx="9.9" ry="18" transform="rotate(15)"/><ellipse cx="0" cy="-18" rx="9.9" ry="18" transform="rotate(87)"/><ellipse cx="0" cy="-18" rx="9.9" ry="18" transform="rotate(159)"/><ellipse cx="0" cy="-18" rx="9.9" ry="18" transform="rotate(231)"/><ellipse cx="0" cy="-18" rx="9.9" ry="18" transform="rotate(303)"/><circle r="8.1" fill="#e9a23b"/></g><g transform="translate(548 366)" fill="#ffffff"><ellipse cx="0" cy="-18" rx="9.9" ry="18" transform="rotate(30)"/><ellipse cx="0" cy="-18" rx="9.9" ry="18" transform="rotate(102)"/><ellipse cx="0" cy="-18" rx="9.9" ry="18" transform="rotate(174)"/><ellipse cx="0" cy="-18" rx="9.9" ry="18" transform="rotate(246)"/><ellipse cx="0" cy="-18" rx="9.9" ry="18" transform="rotate(318)"/><circle r="8.1" fill="#e9a23b"/></g><g transform="translate(520 384)" fill="#f3b7c3"><ellipse cx="0" cy="-11" rx="6.050000000000001" ry="11" transform="rotate(0)"/><ellipse cx="0" cy="-11" rx="6.050000000000001" ry="11" transform="rotate(72)"/><ellipse cx="0" cy="-11" rx="6.050000000000001" ry="11" transform="rotate(144)"/><ellipse cx="0" cy="-11" rx="6.050000000000001" ry="11" transform="rotate(216)"/><ellipse cx="0" cy="-11" rx="6.050000000000001" ry="11" transform="rotate(288)"/><circle r="4.95" fill="#e9a23b"/></g>
+<text x="406" y="440" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#5b3b2c">Asha &amp; Vikram</text>
+</svg>
